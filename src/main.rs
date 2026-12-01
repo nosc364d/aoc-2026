@@ -1,0 +1,17 @@
+// src/main.rs
+use aoc2026::{days, utils::input};
+
+fn main() {
+    let day = std::env::args()
+        .nth(1)
+        .expect("usage: aoc2026 <day, e.g. 01>");
+    let data = input::read(&day);
+    match day.as_str() {
+        "01" => println!(
+            "{} / {}",
+            days::day01::part1(&data),
+            days::day01::part2(&data)
+        ),
+        _ => eprintln!("day {day} not implemented"),
+    }
+}
