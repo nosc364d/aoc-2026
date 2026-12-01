@@ -35,9 +35,14 @@ pub fn part1(data: &str) -> i32 {
     let mut sorted: Vec<(&&str, &i32)> = occurrences.iter().collect();
     sorted.sort_by(|a, b| b.1.cmp(a.1));
 
-    (sorted[0].0).parse::<i32>().unwrap()
-        * (sorted[1].0).parse::<i32>().unwrap()
-        * (sorted[2].0).parse::<i32>().unwrap()
+    sorted.truncate(3);
+
+    let sum = sorted
+        .iter()
+        .map(|entry| entry.0)
+        .fold(1, |acc, e| acc * e.parse::<i32>().unwrap());
+
+    sum
 }
 
 pub fn part2(data: &str) -> i32 {
