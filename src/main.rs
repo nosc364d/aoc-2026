@@ -22,6 +22,11 @@ fn main() {
             days::day03::part1(&data),
             days::day03::part2(&data)
         ),
+        "04" => println!(
+            "{} / {}",
+            days::day04::part1(&data),
+            days::day04::part2(&data)
+        ),
         _ => eprintln!("day {day} not implemented"),
     }
 }
